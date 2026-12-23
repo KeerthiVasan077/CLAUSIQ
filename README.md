@@ -43,7 +43,7 @@ Open-source, local-first web app that turns dense government, tax, and legal PDF
 ## Architecture
 
 ```
-noticeplain/
+Clausiq/
 ├── fixtures/
 │   ├── generate_sample_pdf.py      # PyMuPDF generator for the 3-page mock gov notice
 │   ├── sample_notice.pdf           # Realistic fictional compliance notice PDF
