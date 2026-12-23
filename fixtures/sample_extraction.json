@@ -1,0 +1,109 @@
+{
+  "summary": "This is a conditional compliance notice for Meridian Craft Supply LLC regarding a $1,840.00 gap between Q3 2026 reported gross receipts and third-party payment processor data. It is not a final tax bill, but you must submit a reconciliation packet (Form MBL-REC plus supporting statements) by January 15, 2027 to avoid penalties and keep your business license active.",
+  "deadlines": [
+    {
+      "date": "January 15, 2027",
+      "action": "Submit Form MBL-REC (Reconciliation Worksheet) and supporting bank or processor statements via the portal or postmarked certified mail.",
+      "consequence_if_missed": "An automatic $250.00 conditional compliance penalty is assessed, and interest accrues at 0.75% per month on any unpaid balance.",
+      "page_number": 1,
+      "exact_quote": "Submit a completed Form MBL-REC (Reconciliation Worksheet) together with supporting bank or processor statements no later than January 15, 2027."
+    },
+    {
+      "date": "February 12, 2027",
+      "action": "Resolve the variance or execute an approved installment payment plan to clear your license renewal.",
+      "consequence_if_missed": "Your commercial operating license is placed on Administrative Hold, and operating under it may trigger fines up to $100.00 per day.",
+      "page_number": 1,
+      "exact_quote": "your municipal commercial operating license will be placed on Administrative Hold. Operating under Administrative Hold may result in daily municipal citations of up to $100.00 per day."
+    },
+    {
+      "date": "Within 30 calendar days of determination date",
+      "action": "File Form APP-102 (Petition for Administrative Hearing) if you disagree with the Department's written determination.",
+      "consequence_if_missed": "Late petitions are statutorily barred and cannot be reopened except for documented clerical error.",
+      "page_number": 1,
+      "exact_quote": "you must file Form APP-102 (Petition for Administrative Hearing) within 30 calendar days of the determination date."
+    }
+  ],
+  "required_documents": [
+    {
+      "doc_name": "Form MBL-REC (Reconciliation Worksheet)",
+      "notes": "Itemize refunds, chargebacks, and non-taxable wholesale sales explaining the $1,840.00 difference; upload as a signed PDF from the portal.",
+      "page_number": 2,
+      "exact_quote": "Itemize refunds, chargebacks, and non-taxable wholesale sales explaining the $1,840.00 gap."
+    },
+    {
+      "doc_name": "Form MBL-Q3 Copy (Original Filed Return)",
+      "notes": "Attach a copy of the Q3 2026 excise return you originally filed along with its filing receipt.",
+      "page_number": 2,
+      "exact_quote": "Include the previously submitted Q3 2026 excise return showing the original reported gross receipts."
+    },
+    {
+      "doc_name": "Merchant Processor Statements (Jul–Sep 2026)",
+      "notes": "Provide official monthly settlement summaries separating gross card volume, refunds, and processing fees (CSV or PDF).",
+      "page_number": 2,
+      "exact_quote": "Monthly settlement summaries showing gross card volume, refunds, and processing fees separately."
+    },
+    {
+      "doc_name": "Exempt Sales Certificates (Form EX-4)",
+      "notes": "Only needed if part of the $1,840.00 gap comes from tax-exempt resale or nonprofit sales.",
+      "page_number": 2,
+      "exact_quote": "Required only if any portion of the variance represents tax-exempt resale or nonprofit transactions."
+    },
+    {
+      "doc_name": "Business Authorization ID (Owner / Officer Proof)",
+      "notes": "Legible government-issued photo ID scan, or a Letter of Authorization if a CPA or representative is filing for you.",
+      "page_number": 2,
+      "exact_quote": "Government-issued photo ID or Letter of Authorization if submitted by a CPA or representative."
+    }
+  ],
+  "eligibility_or_rules": [
+    {
+      "rule": "De Minimis Variance Waiver: businesses with annual gross receipts under $150,000.00 may waive a quarterly gap up to $2,000.00 if the prior four quarters were filed on time (must still submit Form MBL-REC with Box 4B checked).",
+      "status_check_question": "Were your annual gross receipts below $150,000.00 and were all four previous quarters filed on time?",
+      "page_number": 2,
+      "exact_quote": "small business licensees with annual gross receipts below $150,000.00 may qualify for a one-time administrative waiver if the unexplained quarterly variance does not exceed $2,000.00"
+    },
+    {
+      "rule": "Installment Payment Plan (Form IP-6): available if the verified excise adjustment exceeds $500.00, current filings are up to date, and a 20% down payment is paid upon approval.",
+      "status_check_question": "If you owe more than $500.00 after review, are your current filings up to date and can you pay 20% upfront?",
+      "page_number": 2,
+      "exact_quote": "may apply for a 6-month installment plan (Form IP-6) provided all current-quarter filings are up to date and an initial down payment of 20% is remitted upon approval."
+    },
+    {
+      "rule": "Third-Party Representative Rule: CPAs, bookkeepers, or attorneys must have a signed Power of Attorney (Form POA-22) on file before the Department will share account details.",
+      "status_check_question": "If someone else is handling this notice for you, have you filed a signed Form POA-22?",
+      "page_number": 2,
+      "exact_quote": "An accountant, bookkeeper, or attorney may communicate with the Department on your behalf only after a signed Power of Attorney (Form POA-22) is on file."
+    }
+  ],
+  "watchouts": [
+    {
+      "warning": "Phone inquiries do not pause statutory deadlines, and you must not mail cash or personal checks with your packet.",
+      "page_number": 1,
+      "exact_quote": "Do not send cash or personal checks with your reconciliation packet."
+    },
+    {
+      "warning": "Do not report net bank deposits as gross receipts; third-party processors report gross volume before fees, refunds, or chargebacks.",
+      "page_number": 3,
+      "exact_quote": "Do NOT confuse net bank deposits with gross receipts."
+    },
+    {
+      "warning": "Scam alert: the Department will never demand payment by gift card, cryptocurrency, wire transfer, or phone debit authorization.",
+      "page_number": 3,
+      "exact_quote": "The Department will never request immediate payment via gift cards, cryptocurrency, wire transfer, or phone debit authorization."
+    },
+    {
+      "warning": "Incomplete, corrupted, or password-protected PDF uploads do not count as meeting the January 15, 2027 deadline.",
+      "page_number": 3,
+      "exact_quote": "Uploading partial or corrupted files does not satisfy the January 15, 2027 deadline."
+    }
+  ],
+  "action_checklist": [
+    "Review your Q3 2026 merchant processor statements (Jul–Sep 2026) and compare gross card volume, fees, and refunds against your filed Form MBL-Q3.",
+    "Check whether you qualify for the De Minimis Variance Waiver (annual gross receipts under $150,000.00 and prior four quarters filed on time).",
+    "Complete and sign Form MBL-REC explaining the $1,840.00 difference (and check Box 4B if claiming the waiver).",
+    "Gather Form MBL-Q3, processor statements, any Form EX-4 exemption certificates, and owner/officer ID (plus Form POA-22 if using a representative).",
+    "Upload unlocked PDFs (max 10 MB each) to the Civic Business Portal by January 15, 2027 and save your confirmation tracking number.",
+    "Follow up within 20 business days for the written determination and resolve any balance or payment plan before February 12, 2027.",
+    "If you disagree with the determination, file Form APP-102 within 30 calendar days of the determination date."
+  ]
+}

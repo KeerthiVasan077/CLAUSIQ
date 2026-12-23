@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme="dark"] {
+  --np-canvas: #090a0f;
+  --np-surface: #11131a;
+  --np-surface-elevated: #171a24;
+  --np-border: rgba(255, 255, 255, 0.08);
+  --np-ink: #f2f4f8;
+  --np-ink-muted: #9aa3b2;
+  --np-accent: #6aa2ff;
+  --np-accent-soft: rgba(106, 162, 255, 0.12);
+  --np-danger: #f06d6d;
+  --np-warning: #eab354;
+  --np-success: #52c48a;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --np-canvas: #f6f2e9;
+  --np-surface: #fffdf8;
+  --np-surface-elevated: #efe9dc;
+  --np-border: rgba(28, 25, 23, 0.12);
+  --np-ink: #1c1917;
+  --np-ink-muted: #5c554c;
+  --np-accent: #1d4ed8;
+  --np-accent-soft: rgba(29, 78, 216, 0.09);
+  --np-danger: #b91c1c;
+  --np-warning: #b45309;
+  --np-success: #15803d;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--np-canvas);
+  color: var(--np-ink);
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom subtle scrollbars for split-screen panes */
+.np-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.np-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.np-scroll::-webkit-scrollbar-thumb {
+  background: var(--np-border);
+  border-radius: 999px;
+}
+
+.np-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--np-ink-muted);
+}
+
+/* Keep react-pdf pages crisp and centered */
+.react-pdf__Page__canvas {
+  margin: 0 auto;
+  border-radius: 4px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+}
+
+[data-theme="light"] .react-pdf__Page__canvas {
+  box-shadow: 0 4px 18px rgba(28, 25, 23, 0.14);
+}
+
+/* Citation spotlight pulse ring on PDF canvas */
+@keyframes np-pulse-indigo {
+  0% {
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(99, 102, 241, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+  }
+}
+
+@keyframes np-pulse-amber {
+  0% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(245, 158, 11, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+}
+
+.np-cite-pulse-indigo {
+  animation: np-pulse-indigo 1.6s cubic-bezier(0.22, 1, 0.36, 1) 2;
+}
+
+.np-cite-pulse-amber {
+  animation: np-pulse-amber 1.6s cubic-bezier(0.22, 1, 0.36, 1) 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .np-cite-pulse-indigo,
+  .np-cite-pulse-amber {
+    animation: none;
+  }
+}
+
+/* Clean 1-page office-visit prep sheet for Print / Save as PDF */
+.np-print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.45in;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    height: auto !important;
+    overflow: visible !important;
+    font-size: 10pt !important;
+  }
+
+  .np-no-print {
+    display: none !important;
+  }
+
+  .np-print-only {
+    display: block !important;
+  }
+
+  .np-print-root {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .np-print-panel {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    border: none !important;
+  }
+
+  .np-print-scroll {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  .np-print-panel [class*="bg-surface"],
+  .np-print-panel [class*="bg-canvas"] {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border-color: #d1d5db !important;
+    box-shadow: none !important;
+  }
+
+  .np-print-panel p,
+  .np-print-panel h2,
+  .np-print-panel h3,
+  .np-print-panel span {
+    color: #111827 !important;
+  }
+
+  .np-print-panel blockquote {
+    background: #f9fafb !important;
+    border-left: 2px solid #4f46e5 !important;
+  }
+}

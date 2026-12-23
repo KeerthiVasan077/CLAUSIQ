@@ -1,0 +1,1 @@
+"""NoticePlain FastAPI backend package."""
