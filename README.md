@@ -1,4 +1,4 @@
-# NoticePlain
+# CLAUSIQ
 
 Open-source, local-first web app that turns dense government, tax, and legal PDFs into plain-language action checklists with exact page citations, client-side PII redaction, local-language output, and offline calendar/print exports.
 
