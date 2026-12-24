@@ -20,7 +20,13 @@ from .llm_client import (
     extract_notice_insights,
     translate_notice_sections,
 )
-from .pdf_parser import PDFParseError, parse_pdf_bytes, validate_pdf_magic_bytes
+from .pdf_parser import (
+    PDFParseError,
+    is_supported_image_upload,
+    parse_image_bytes,
+    parse_pdf_bytes,
+    validate_pdf_magic_bytes,
+)
 from .schemas import (
     AnalysisResponse,
     NoticeExtraction,
@@ -78,16 +84,15 @@ async def extract_uploaded_pdf(
     request: Request,
     file: UploadFile = File(...),
 ) -> AnalysisResponse:
-    """Parse an uploaded PDF strictly in memory (zero disk persistence) with OCR fallback and chunking."""
+    """Parse an uploaded PDF or image strictly in memory (zero disk persistence) with OCR fallback and chunking."""
     cfg = get_settings()
     filename = file.filename or "uploaded.pdf"
-    if not filename.lower().endswith(".pdf") and file.content_type not in (
-        "application/pdf",
-        "application/octet-stream",
-    ):
+    is_pdf = filename.lower().endswith(".pdf") or file.content_type == "application/pdf"
+    is_image = is_supported_image_upload(filename, file.content_type)
+    if not is_pdf and not is_image and file.content_type != "application/octet-stream":
         raise HTTPException(
             status_code=400,
-            detail="Only PDF files are supported. Please upload a .pdf document.",
+            detail="Only PDF and JPG/PNG/WEBP image files are supported.",
         )
 
     pdf_bytes = b""
@@ -97,25 +102,35 @@ async def extract_uploaded_pdf(
         if len(pdf_bytes) > max_bytes:
             raise HTTPException(
                 status_code=413,
-                detail=f"PDF exceeds the {cfg.max_upload_mb} MB upload limit.",
+                detail=f"File exceeds the {cfg.max_upload_mb} MB upload limit.",
             )
-
-        # Strict %PDF- magic-byte validation before PyMuPDF opens the stream
-        try:
-            validate_pdf_magic_bytes(pdf_bytes)
-        except PDFParseError as exc:
-            raise HTTPException(status_code=422, detail=str(exc)) from exc
 
         started = time.perf_counter()
-        try:
-            parsed_doc = parse_pdf_bytes(
-                pdf_bytes,
-                filename=filename,
-                enable_ocr=True,
-                ocr_min_chars=cfg.ocr_min_chars_threshold,
-            )
-        except PDFParseError as exc:
-            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        if is_image:
+            try:
+                parsed_doc = parse_image_bytes(
+                    pdf_bytes,
+                    filename=filename,
+                    content_type=file.content_type,
+                )
+            except PDFParseError as exc:
+                raise HTTPException(status_code=422, detail=str(exc)) from exc
+        else:
+            # Strict %PDF- magic-byte validation before PyMuPDF opens the stream
+            try:
+                validate_pdf_magic_bytes(pdf_bytes)
+            except PDFParseError as exc:
+                raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+            try:
+                parsed_doc = parse_pdf_bytes(
+                    pdf_bytes,
+                    filename=filename,
+                    enable_ocr=True,
+                    ocr_min_chars=cfg.ocr_min_chars_threshold,
+                )
+            except PDFParseError as exc:
+                raise HTTPException(status_code=422, detail=str(exc)) from exc
 
         try:
             extraction, chunk_count = await extract_notice_insights(

@@ -18,6 +18,12 @@ OCR_DPI = 300
 PDF_POINTS_PER_INCH = 72.0
 DEFAULT_OCR_MIN_CHARS = 40
 PDF_MAGIC_HEADER = b"%PDF-"
+IMAGE_FILETYPES: dict[str, str] = {
+    ".jpg": "jpeg",
+    ".jpeg": "jpeg",
+    ".png": "png",
+    ".webp": "webp",
+}
 
 
 class PDFParseError(ValueError):
@@ -237,6 +243,63 @@ def parse_pdf_bytes(
         )
     finally:
         doc.close()
+
+
+def is_supported_image_upload(filename: str, content_type: str | None = None) -> bool:
+    """Return True if the uploaded filename or MIME type is a supported raster image."""
+    lower = (filename or "").lower()
+    if any(lower.endswith(ext) for ext in IMAGE_FILETYPES):
+        return True
+    return (content_type or "").lower() in {
+        "image/jpeg",
+        "image/jpg",
+        "image/png",
+        "image/webp",
+    }
+
+
+def _infer_image_filetype(filename: str, content_type: str | None = None) -> str:
+    lower = (filename or "").lower()
+    for ext, ftype in IMAGE_FILETYPES.items():
+        if lower.endswith(ext):
+            return ftype
+    ct = (content_type or "").lower()
+    if "png" in ct:
+        return "png"
+    if "webp" in ct:
+        return "webp"
+    return "jpeg"
+
+
+def parse_image_bytes(
+    image_bytes: bytes,
+    filename: str,
+    *,
+    content_type: str | None = None,
+) -> ParsedDocument:
+    """Convert an uploaded JPG/PNG/WEBP image into a 1-page in-memory PDF and extract text via OCR."""
+    if not image_bytes:
+        raise PDFParseError("The uploaded image file is empty.")
+
+    filetype = _infer_image_filetype(filename, content_type)
+    try:
+        img_doc = fitz.open(stream=image_bytes, filetype=filetype)
+    except Exception as exc:
+        raise PDFParseError(f"Could not open image file '{filename}': {exc}") from exc
+
+    try:
+        pdf_bytes = img_doc.convert_to_pdf()
+    except Exception as exc:
+        raise PDFParseError(f"Could not prepare image '{filename}' for OCR: {exc}") from exc
+    finally:
+        img_doc.close()
+
+    return parse_pdf_bytes(
+        pdf_bytes,
+        filename=filename,
+        enable_ocr=True,
+        ocr_min_chars=10_000,
+    )
 
 
 def format_pages_for_llm(
