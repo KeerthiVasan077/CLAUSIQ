@@ -15,7 +15,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NoticePlain — Plain-Language Notice Analyzer",
+  title: "CLAUSIQ — Plain-Language Document & Notice Analyzer",
   description:
     "Open-source, local-first web app that turns dense government and legal PDFs into plain-language action checklists.",
 };

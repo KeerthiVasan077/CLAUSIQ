@@ -180,9 +180,7 @@ body {
   .np-print-panel h2,
   .np-print-panel h3,
   .np-print-panel span {
-    color: #111827 
-      
-      !important;
+    color: #111827 !important;
   }
 
   .np-print-panel blockquote {

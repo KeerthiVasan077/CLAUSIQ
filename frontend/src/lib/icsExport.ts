@@ -53,15 +53,15 @@ export function generateDeadlinesIcs(
 ): { icsContent: string; eventCount: number; skippedCount: number } {
   const now = new Date();
   const stamp = formatIcsTimestamp(now);
-  const safeName = filename.replace(/\.pdf$/i, "");
+  const safeName = filename.replace(/\.(pdf|jpe?g|png|webp)$/i, "");
 
   const lines: string[] = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//NoticePlain//Local Deadline Exporter//EN",
+    "PRODID:-//CLAUSIQ//Local Deadline Exporter//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
-    `X-WR-CALNAME:${escapeIcsText(`NoticePlain: ${safeName}`)}`,
+    `X-WR-CALNAME:${escapeIcsText(`CLAUSIQ: ${safeName}`)}`,
   ];
 
   let eventCount = 0;
@@ -129,7 +129,7 @@ export function triggerIcsDownload(
   });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  const base = filename.replace(/\.pdf$/i, "") || "noticeplain";
+  const base = filename.replace(/\.(pdf|jpe?g|png|webp)$/i, "") || "clausiq";
   a.href = url;
   a.download = `${base}-reminders.ics`;
   document.body.appendChild(a);

@@ -217,7 +217,7 @@ export function InsightsPanel({
       <div className="np-print-only mb-4 border-b border-gray-300 pb-3">
         <div className="flex items-baseline justify-between gap-4">
           <h1 className="text-lg font-bold text-gray-900">
-            NoticePlain — Office-Visit Action Sheet
+            CLAUSIQ — Office-Visit Action Sheet
           </h1>
           <span className="font-mono text-xs text-gray-600">
             {doc.filename} · {doc.page_count} pages
