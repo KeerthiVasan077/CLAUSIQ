@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   title: "CLAUSIQ — Plain-Language Document & Notice Analyzer",
   description:
     "Open-source, local-first web app that turns dense government and legal PDFs into plain-language action checklists.",
+  icons: {
+    icon: "/clausiq-logo.png",
+  },
 };
 
 const themeInitScript = `
