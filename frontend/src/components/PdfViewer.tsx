@@ -100,6 +100,7 @@ export function PdfViewer({
     Math.min(2.0, Math.max(0.6, Number(next.toFixed(2))));
 
   const isAmber = activeCitation?.tone === "amber";
+  const isImage = /\.(jpe?g|png|webp)$/i.test(filename);
 
   return (
     <section
@@ -209,6 +210,78 @@ export function PdfViewer({
           </div>
         ) : (
           <div className="flex justify-center">
+            {isImage ? (
+              <motion.div
+                key={fileUrl}
+                initial={{ opacity: 0.72, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={NP_SPRING}
+                className="relative inline-block"
+              >
+                <img
+                  src={fileUrl}
+                  alt={filename}
+                  style={{ width: `${Math.round(580 * scale)}px` }}
+                  className="block h-auto max-w-none rounded shadow-md"
+                  onLoad={() => setPageRenderedTick((t) => t + 1)}
+                  onError={() => setLoadError("Could not render image preview.")}
+                />
+
+                {/* Quote Spotlight Overlay (positioned via PyMuPDF/OCR bbox percentages) */}
+                <AnimatePresence>
+                  {activeCitation &&
+                    activeCitation.pageNumber === currentPage &&
+                    pulseBox && (
+                      <motion.div
+                        key={`${activeCitation.id}-${activeCitation.triggeredAt}`}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="pointer-events-none absolute inset-0 z-20"
+                      >
+                        {highlightRects.map((rect, idx) => (
+                          <motion.div
+                            key={idx}
+                            initial={{ opacity: 0, scaleX: 0.96 }}
+                            animate={{ opacity: 1, scaleX: 1 }}
+                            transition={{
+                              ...NP_SPRING,
+                              delay: idx * 0.025,
+                            }}
+                            style={{
+                              left: `${rect.leftPct}%`,
+                              top: `${rect.topPct}%`,
+                              width: `${rect.widthPct}%`,
+                              height: `${rect.heightPct}%`,
+                              transformOrigin: "left center",
+                            }}
+                            className={`absolute rounded-[3px] mix-blend-multiply ${
+                              isAmber
+                                ? "bg-amber-300/45"
+                                : "bg-indigo-300/45"
+                            }`}
+                          />
+                        ))}
+                        <div
+                          ref={pulseAnchorRef}
+                          style={{
+                            left: `calc(${pulseBox.leftPct}% - 4px)`,
+                            top: `calc(${pulseBox.topPct}% - 4px)`,
+                            width: `calc(${pulseBox.widthPct}% + 8px)`,
+                            height: `calc(${pulseBox.heightPct}% + 8px)`,
+                          }}
+                          className={`absolute rounded-md border-2 ${
+                            isAmber
+                              ? "border-amber-500 np-cite-pulse-amber"
+                              : "border-indigo-500 np-cite-pulse-indigo"
+                          }`}
+                        />
+                      </motion.div>
+                    )}
+                </AnimatePresence>
+              </motion.div>
+            ) : (
             <Document
               file={fileUrl}
               onLoadSuccess={handleDocumentLoadSuccess}
@@ -299,6 +372,7 @@ export function PdfViewer({
                 </AnimatePresence>
               </motion.div>
             </Document>
+            )}
           </div>
         )}
       </div>

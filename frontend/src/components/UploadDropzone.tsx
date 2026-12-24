@@ -67,8 +67,8 @@ export function UploadDropzone({
             Turn dense notices into clear next steps.
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-ink-muted sm:text-base">
-            Upload a government letter, tax notice, or compliance circular.
-            NoticePlain parses every page locally with exact citations and
+            Upload a government letter, tax notice, receipt, or compliance circular.
+            CLAUSIQ parses every page locally with exact citations and
             extracts deadlines, required documents, rules, and watchouts.
           </p>
         </div>
@@ -92,7 +92,7 @@ export function UploadDropzone({
           <input
             ref={inputRef}
             type="file"
-            accept="application/pdf,.pdf"
+            accept="application/pdf,.pdf,image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
             className="hidden"
             onChange={(e) => {
               handleFiles(e.target.files);
@@ -118,10 +118,10 @@ export function UploadDropzone({
           ) : (
             <>
               <p className="text-base font-medium text-ink">
-                Drop your PDF notice here
+                Drop your PDF or image here
               </p>
               <p className="mt-1.5 text-xs text-ink-muted">
-                Selectable-text PDF files · Local PyMuPDF parsing · Strict JSON
+                PDF, JPG, PNG, or WEBP · Local PyMuPDF + OCR parsing · Strict JSON
                 extraction
               </p>
 
@@ -132,7 +132,7 @@ export function UploadDropzone({
                   className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white transition hover:opacity-90 sm:w-auto"
                 >
                   <FileText className="h-4 w-4" />
-                  <span>Choose PDF File</span>
+                  <span>Choose PDF or Image</span>
                 </button>
 
                 <button

@@ -227,11 +227,16 @@ export default function HomePage() {
   };
 
   const handleFileSelected = async (file: File) => {
-    if (
-      !file.name.toLowerCase().endsWith(".pdf") &&
-      file.type !== "application/pdf"
-    ) {
-      setError("Please select a valid .pdf file.");
+    const lowerName = file.name.toLowerCase();
+    const isPdf = lowerName.endsWith(".pdf") || file.type === "application/pdf";
+    const isImage =
+      /\.(jpe?g|png|webp)$/i.test(lowerName) ||
+      ["image/jpeg", "image/jpg", "image/png", "image/webp"].includes(
+        file.type.toLowerCase()
+      );
+
+    if (!isPdf && !isImage) {
+      setError("Please select a valid .pdf, .jpg, .jpeg, .png, or .webp file.");
       return;
     }
 
@@ -241,7 +246,7 @@ export default function HomePage() {
     const nextUrl = URL.createObjectURL(file);
     setObjectUrlToRevoke(nextUrl);
 
-    if (!privacyMode) {
+    if (!privacyMode || isImage) {
       await runDirectUpload(file, nextUrl);
       return;
     }
@@ -444,6 +449,9 @@ export default function HomePage() {
         <TopBar
           theme={theme}
           onToggleTheme={toggleTheme}
+          privacyMode={privacyMode}
+          onTogglePrivacyMode={() => setPrivacyMode((v) => !v)}
+          health={health}
           hasDocument={Boolean(analysis)}
           filename={analysis?.document.filename}
           redactionCount={appliedRedactionCount}
