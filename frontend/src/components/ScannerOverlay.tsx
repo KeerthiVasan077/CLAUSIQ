@@ -108,28 +108,36 @@ export function ScannerOverlay({
         <div className="relative flex min-h-[400px] items-center justify-center overflow-hidden bg-canvas px-4 py-8">
           <div className="relative overflow-hidden rounded-lg border border-border bg-white shadow-xl">
             {previewUrl ? (
-              <Document
-                file={previewUrl}
-                loading={
-                  <div className="flex h-[380px] w-[294px] flex-col items-center justify-center gap-2 bg-surface-elevated text-xs text-ink-muted">
-                    <FileText className="h-8 w-8 text-indigo-400/70" />
-                    <span>Preparing page 1 preview…</span>
-                  </div>
-                }
-                error={
-                  <div className="flex h-[380px] w-[294px] flex-col items-center justify-center gap-2 bg-surface-elevated text-xs text-ink-muted">
-                    <FileText className="h-8 w-8 text-indigo-400/70" />
-                    <span>Scanning PDF content…</span>
-                  </div>
-                }
-              >
-                <Page
-                  pageNumber={1}
-                  width={310}
-                  renderTextLayer={false}
-                  renderAnnotationLayer={false}
+              /\.(jpe?g|png|webp)$/i.test(filename) ? (
+                <img
+                  src={previewUrl}
+                  alt={`Preview of ${filename}`}
+                  className="max-h-[420px] w-[310px] object-contain"
                 />
-              </Document>
+              ) : (
+                <Document
+                  file={previewUrl}
+                  loading={
+                    <div className="flex h-[380px] w-[294px] flex-col items-center justify-center gap-2 bg-surface-elevated text-xs text-ink-muted">
+                      <FileText className="h-8 w-8 text-indigo-400/70" />
+                      <span>Preparing page 1 preview…</span>
+                    </div>
+                  }
+                  error={
+                    <div className="flex h-[380px] w-[294px] flex-col items-center justify-center gap-2 bg-surface-elevated text-xs text-ink-muted">
+                      <FileText className="h-8 w-8 text-indigo-400/70" />
+                      <span>Scanning PDF content…</span>
+                    </div>
+                  }
+                >
+                  <Page
+                    pageNumber={1}
+                    width={310}
+                    renderTextLayer={false}
+                    renderAnnotationLayer={false}
+                  />
+                </Document>
+              )
             ) : (
               <div className="flex h-[380px] w-[294px] flex-col items-center justify-center gap-2 bg-surface-elevated text-xs text-ink-muted">
                 <FileText className="h-8 w-8 text-indigo-400/70" />
@@ -171,6 +179,33 @@ export function ScannerOverlay({
             <span className="pointer-events-none absolute right-2 top-2 h-4 w-4 border-r-2 border-t-2 border-indigo-500/80" />
             <span className="pointer-events-none absolute bottom-2 left-2 h-4 w-4 border-b-2 border-l-2 border-indigo-500/80" />
             <span className="pointer-events-none absolute bottom-2 right-2 h-4 w-4 border-b-2 border-r-2 border-indigo-500/80" />
+          </div>
+        </div>
+
+        {/* Bottom Loading Animation Strip */}
+        <div className="border-t border-border bg-surface-elevated px-5 py-3">
+          <div className="flex items-center justify-between gap-2 text-xs text-ink-muted">
+            <span className="inline-flex items-center gap-2 font-medium text-ink">
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-indigo-400" />
+              <span>
+                {TELEMETRY_STEPS[activeStep]} — analyzing document details…
+              </span>
+            </span>
+            <span className="font-mono text-[11px] text-indigo-400">
+              {activeStep === 0 ? "30%" : activeStep === 1 ? "65%" : "90%"}
+            </span>
+          </div>
+          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-surface">
+            <motion.div
+              className="h-full w-1/3 rounded-full bg-gradient-to-r from-indigo-500 via-sky-400 to-indigo-500"
+              initial={{ x: "-100%" }}
+              animate={prefersReducedMotion ? { x: "100%" } : { x: ["-100%", "300%"] }}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { duration: 1.4, repeat: Infinity, ease: "easeInOut" }
+              }
+            />
           </div>
         </div>
       </div>
