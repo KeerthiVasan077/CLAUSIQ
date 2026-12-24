@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
-  FileText,
   Globe,
   Moon,
   RotateCcw,
@@ -80,9 +79,11 @@ export function TopBar({
       {/* Main Navigation Row */}
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
         <div className="flex min-w-0 items-center gap-3">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border bg-accent-soft text-accent">
-            <FileText className="h-4 w-4" />
-          </div>
+          <img
+            src="/clausiq-logo.png"
+            alt="CLAUSIQ logo"
+            className="h-8 w-8 shrink-0 rounded-lg border border-border object-cover"
+          />
           <div className="flex min-w-0 items-baseline gap-2.5">
             <h1 className="text-sm font-semibold tracking-tight text-ink sm:text-base">
               CLAUSIQ
